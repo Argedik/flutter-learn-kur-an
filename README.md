@@ -1,16 +1,28 @@
-# kur_an_voice_app
+# Elif-Ba Eğitim (UI Prototipi)
 
-A new Flutter project.
+Bu proje yalnızca Flutter arayüz prototipidir. Mikrofon, ses işleme, yapay zekâ, backend ve HTTP entegrasyonu içermez.
 
-## Getting Started
+## Klasör Yapısı
 
-This project is a starting point for a Flutter application.
+```
+lib/
+  app/         # tema, router, sabitler
+  features/    # harfler, dersler, alıştırma, ilerleme ekranları
+  shared/      # ortak widgetlar ve UI kit
+  data/        # model sınıfları + dummy veriler
+```
 
-A few resources to get you started if this is your first Flutter project:
+## Çalıştırma
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+```
+flutter pub get
+flutter run
+```
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Gelecekte Mikrofon + Yapay Zekâ Ekleme (Kısa Notlar)
+
+- Mikrofon: `record` ve `permission_handler` paketlerini ekleyip izin akışı oluşturun.
+- Veri katmanı: `data/` altında bir `AudioRecorderService` ve `PracticeRepository` soyutlaması tanımlayın.
+- AI değerlendirme: `PracticeRepository` üzerinden telaffuz skoru dönen bir servis ekleyin.
+- UI: `PracticeScreen` içinde "Dinle" ve "Kaydet" butonlarını gerçek akışa bağlayın.
+- Durum yönetimi: Alıştırma sonuçlarını kalıcı hale getirmek için lokal DB (örn. Hive/Isar) ekleyin.
